@@ -9,10 +9,10 @@ import org.bukkit.event.Listener;
 import org.bukkit.block.BlockState;
 import org.bukkit.World;
 import org.checkerframework.checker.nullness.qual.NonNull;
-import xyz.jpenilla.squaremap.common.coordinate.ChunkCoordinate;
-import xyz.jpenilla.squaremap.common.coordinate.CoordinateConversions;
+import xyz.jpenilla.squaremap.common.data.ChunkCoordinate;
+import xyz.jpenilla.squaremap.common.util.Numbers;
 import xyz.jpenilla.squaremap.paper.config.PaperAdvanced;
-import xyz.jpenilla.squaremap.paper.world.PaperWorldManager;
+import xyz.jpenilla.squaremap.paper.PaperWorldManager;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.HandlerList;
@@ -41,25 +41,6 @@ public final class MovecraftUpdateListeners implements Listener {
     public void unregister() {
         // Standard way to unregister all events handled by this class
         HandlerList.unregisterAll(this);
-    }
-
-    // --- Replicated Logic from MapUpdateListeners ---
-
-    private void markChunk(final @NonNull Location loc) {
-        this.markChunk(loc, false);
-    }
-
-    private void markChunk(final @NonNull Location loc, final boolean skipVisibilityCheck) {
-        this.worldManager.getWorldIfEnabled(loc.getWorld()).ifPresent(mapWorld -> {
-            if (skipVisibilityCheck || locationVisible(loc)) {
-                mapWorld.chunkModified(
-                    new ChunkCoordinate(
-                        CoordinateConversions.blockToChunk(loc.getBlockX()),
-                        CoordinateConversions.blockToChunk(loc.getBlockZ())
-                    )
-                );
-            }
-        });
     }
 
     private static boolean locationVisible(final @NonNull Location loc) {
@@ -105,10 +86,10 @@ public final class MovecraftUpdateListeners implements Listener {
         int maxZ = Math.max(hitbox1.getMaxZ(), hitbox2.getMaxZ());
 
         // Convert the combined bounds to chunk coordinates
-        int minChunkX = CoordinateConversions.blockToChunk(minX);
-        int maxChunkX = CoordinateConversions.blockToChunk(maxX);
-        int minChunkZ = CoordinateConversions.blockToChunk(minZ);
-        int maxChunkZ = CoordinateConversions.blockToChunk(maxZ);
+        int minChunkX = Numbers.blockToChunk(minX);
+        int maxChunkX = Numbers.blockToChunk(maxX);
+        int minChunkZ = Numbers.blockToChunk(minZ);
+        int maxChunkZ = Numbers.blockToChunk(maxZ);
 
         // Iterate through the combined range once
         for (int x = minChunkX; x <= maxChunkX; x++) {

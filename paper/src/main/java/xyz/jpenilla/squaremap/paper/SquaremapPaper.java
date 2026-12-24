@@ -24,7 +24,7 @@ import xyz.jpenilla.squaremap.paper.listener.WorldLoadListener;
 import xyz.jpenilla.squaremap.paper.network.PaperNetworking;
 import xyz.jpenilla.squaremap.paper.listener.MovecraftUpdateListeners;
 import xyz.jpenilla.squaremap.paper.util.Folia;
-import xyz.jpenilla.squaremap.paper.world.PaperWorldManager;
+import xyz.jpenilla.squaremap.paper.PaperWorldManager;
 
 @DefaultQualifier(NonNull.class)
 @Singleton
