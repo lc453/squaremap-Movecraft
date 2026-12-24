@@ -22,7 +22,9 @@ import xyz.jpenilla.squaremap.paper.folia.FoliaInitListener;
 import xyz.jpenilla.squaremap.paper.listener.MapUpdateListeners;
 import xyz.jpenilla.squaremap.paper.listener.WorldLoadListener;
 import xyz.jpenilla.squaremap.paper.network.PaperNetworking;
+import xyz.jpenilla.squaremap.paper.listener.MovecraftUpdateListeners;
 import xyz.jpenilla.squaremap.paper.util.Folia;
+import xyz.jpenilla.squaremap.paper.world.PaperWorldManager;
 
 @DefaultQualifier(NonNull.class)
 @Singleton
@@ -37,6 +39,8 @@ public final class SquaremapPaper implements SquaremapPlatform {
     private @Nullable ScheduledTask updatePlayers;
     private @Nullable MapUpdateListeners mapUpdateListeners;
     private @Nullable WorldLoadListener worldLoadListener;
+    private @Nullable MovecraftUpdateListeners movecraftUpdateListeners;
+    private @Nullable PaperWorldManager worldManager; 
 
     @Inject
     private SquaremapPaper(
@@ -82,6 +86,14 @@ public final class SquaremapPaper implements SquaremapPlatform {
         this.mapUpdateListeners = this.injector.getInstance(MapUpdateListeners.class);
         this.mapUpdateListeners.register();
 
+        this.worldManager = this.injector.getInstance(PaperWorldManager.class);
+        this.movecraftUpdateListeners = new MovecraftUpdateListeners(this.plugin, this.worldManager);
+        this.movecraftUpdateListeners.register();
+
+        this.worldManager = this.injector.getInstance(PaperWorldManager.class);
+        this.movecraftUpdateListeners = new MovecraftUpdateListeners(this.plugin, this.worldManager);
+        this.movecraftUpdateListeners.register();
+
         final Runnable updatePlayersTask = this.injector.getInstance(UpdatePlayers.class);
         this.updatePlayers = this.server.getGlobalRegionScheduler().runAtFixedRate(
             this.plugin,
@@ -113,6 +125,11 @@ public final class SquaremapPaper implements SquaremapPlatform {
         if (this.mapUpdateListeners != null) {
             this.mapUpdateListeners.unregister();
             this.mapUpdateListeners = null;
+        }
+
+        if (this.movecraftUpdateListeners != null) {
+            this.movecraftUpdateListeners.unregister();
+            this.movecraftUpdateListeners = null;
         }
 
         if (this.worldLoadListener != null) {
