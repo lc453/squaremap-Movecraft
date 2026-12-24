@@ -16,6 +16,10 @@ val plainMinecraftVersion = minecraftVersion.get()
   .mapNotNull { s -> s.toIntOrNull() }
   .joinToString(".")
 
+repositories {
+  maven("https://jitpack.io")
+}
+
 dependencies {
   paperweight.paperDevBundle(libs.versions.paper)
 
@@ -23,6 +27,7 @@ dependencies {
 
   implementation(libs.cloudPaper)
   implementation(libs.bStatsBukkit)
+  compileOnly(libs.movecraft)
 }
 
 tasks {
@@ -65,6 +70,7 @@ bukkitPluginYaml {
   authors = listOf("jmp")
   website = githubUrl
   apiVersion = plainMinecraftVersion
+  softDepend = listOf("Movecraft")
   foliaSupported = true
 }
 
